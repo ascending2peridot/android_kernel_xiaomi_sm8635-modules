@@ -3378,7 +3378,7 @@ static void fastrpc_wait_for_completion(struct smq_invoke_ctx *ctx,
 			/* If polling timed out, move to normal response state */
 			if (err) {
 				trace_fastrpc_msg("poll_mode: timeout");
-				ADSPRPC_INFO("poll mode timeout (%u us) for handle 0x%x, sc 0x%x\n",
+				ADSPRPC_DEBUG("poll mode timeout (%u us) for handle 0x%x, sc 0x%x\n",
 					ctx->fl->poll_timeout, ctx->handle, ctx->sc);
 				ctx->rsp_flags = NORMAL_RESPONSE;
 			} else {
