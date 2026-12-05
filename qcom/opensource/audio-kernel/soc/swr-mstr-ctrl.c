@@ -2617,7 +2617,7 @@ handle_irq:
 				(value == SWRM_INTERRUPT_STATUS_CMD_IGNORED_AND_EXEC_CONTINUED)) {
 				value = swr_master_read(swrm,
 				REGISTER_ADDRESS(swrm->version_index, SWRM_CMD_FIFO_STATUS));
-				dev_err_ratelimited(swrm->dev,
+				dev_dbg_ratelimited(swrm->dev,
 					"%s: SWR CMD Ignored, fifo status 0x%x\n",
 					__func__, value);
 				//Wait 3.5ms to clear
