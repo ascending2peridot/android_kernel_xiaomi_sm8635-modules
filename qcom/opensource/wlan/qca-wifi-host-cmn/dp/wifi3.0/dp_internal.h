@@ -3152,6 +3152,20 @@ QDF_STATUS dp_reo_send_cmd(struct dp_soc *soc, enum hal_reo_cmd_type type,
 void dp_reo_cmdlist_destroy(struct dp_soc *soc);
 
 /**
+ * dp_reo_cancel_cmds_by_data() - Cancel queued REO commands matching callback
+ *                                and context data
+ * @soc: DP SoC handle
+ * @handler: REO command completion callback to match
+ * @data: Callback context pointer to match
+ *
+ * Return: Number of pending REO commands removed and freed
+ */
+int dp_reo_cancel_cmds_by_data(struct dp_soc *soc,
+			       void (*handler)(struct dp_soc *, void *,
+					       union hal_reo_status *),
+			       void *data);
+
+/**
  * dp_reo_status_ring_handler() - Handler for REO Status ring
  * @int_ctx: pointer to DP interrupt context
  * @soc: DP Soc handle

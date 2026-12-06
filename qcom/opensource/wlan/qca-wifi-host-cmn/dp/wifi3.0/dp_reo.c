@@ -195,6 +195,30 @@ void dp_reo_cmdlist_destroy(struct dp_soc *soc)
 	qdf_spin_unlock_bh(&soc->rx.reo_cmd_lock);
 }
 
+int dp_reo_cancel_cmds_by_data(struct dp_soc *soc,
+			       void (*handler)(struct dp_soc *, void *,
+					       union hal_reo_status *),
+			       void *data)
+{
+	struct dp_reo_cmd_info *reo_cmd = NULL;
+	struct dp_reo_cmd_info *tmp_cmd = NULL;
+	int cancelled = 0;
+
+	qdf_spin_lock_bh(&soc->rx.reo_cmd_lock);
+	TAILQ_FOREACH_SAFE(reo_cmd, &soc->rx.reo_cmd_list,
+			   reo_cmd_list_elem, tmp_cmd) {
+		if (reo_cmd->handler == handler && reo_cmd->data == data) {
+			TAILQ_REMOVE(&soc->rx.reo_cmd_list, reo_cmd,
+				     reo_cmd_list_elem);
+			qdf_mem_free(reo_cmd);
+			cancelled++;
+		}
+	}
+	qdf_spin_unlock_bh(&soc->rx.reo_cmd_lock);
+
+	return cancelled;
+}
+
 #ifdef DP_UMAC_HW_RESET_SUPPORT
 void dp_cleanup_reo_cmd_module(struct dp_soc *soc)
 {
